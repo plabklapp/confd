@@ -30,7 +30,7 @@ background_opacity = 0.99999997764825821
 enabled = true
 inactive_opacity = 0.99999997764825821
 launcher_position = "start"
-pinned = [ "org.gnome.Nautilus", "com.mitchellh.ghostty", "org.mozilla.firefox" ]
+pinned = [ "org.gnome.Nautilus", "com.mitchellh.ghostty", "com.google.Chrome" ]
 reserve_space = false
 show_dots = true
 smart_auto_hide = true
@@ -57,7 +57,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -77,10 +77,13 @@ font_family = "Adwaita Sans"
 polkit_agent = true
 
     [shell.launcher]
+    categories = false
+    layout = "simple"
     pinned = [ "org.mozilla.firefox" ]
 
 [theme]
 mode = "light"
+shell_mode = "dark"
 source = "wallpaper"
 
 [wallpaper.default]
