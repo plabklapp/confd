@@ -215,6 +215,8 @@ down = "overview_spread"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -248,8 +250,8 @@ down = "overview_spread"
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+#"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
@@ -323,6 +325,7 @@ down = "overview_spread"
 [layout]
 mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]
+gap = 0
 
 # What a tiled or stacking window's own maximize button does: "column" uses
 # normal layout maximize; "edges" fills the usable area without struts, gaps,
@@ -503,10 +506,12 @@ default_pinned = true
 # border_color_unfocused = "#40C057FF"
 
 # Leave an application that draws its own corners and shadow undecorated.
-# [[window_rule]]
+[[window_rule]]
 # match.app_id = "^org[.]gnome[.]TextEditor$"
-# border_width = 0
-# corner_radius = 0
+border_width = 1
+corner_radius = 0
+outer_border_width = 0
+
 # shadow = false
 
 # ==============================================================================
@@ -543,7 +548,7 @@ blur_optimized = false
 # all_workspaces = true
 # all_outputs = true
 #
-[hot_corners.top_left]
+[hot_corners.bottom_left]
 enabled = true
 delay_ms = 500
 action = "overview-open"
